@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Iambo Lanches — lanches, porções e bebidas em Piracuruca. Faça seu pedido pelo WhatsApp.">
+  <title>Iambo Lanches | Piracuruca</title>
+  <style>
+    :root {
+      --yellow: #ffd400;
+      --yellow-deep: #f4c400;
+      --black: #111111;
+      --ink: #191919;
+      --muted: #6e6e6e;
+      --cream: #fff9e6;
+      --white: #ffffff;
+      --radius: 24px;
+      --shadow: 0 12px 34px rgba(0,0,0,.09);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: #f7f7f5;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    .page { width: min(100%, 480px); margin: 0 auto; background: var(--white); min-height: 100vh; overflow: hidden; }
+    .topbar {
+      background: var(--black); color: white; padding: 15px 22px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 10;
+    }
+    .brand-mini { display: flex; gap: 10px; align-items: center; font-weight: 900; letter-spacing: .5px; }
+    .brand-mini img { width: 39px; height: 39px; object-fit: cover; border-radius: 50%; border: 2px solid var(--yellow); }
+    .nav-cta { background: var(--yellow); color: var(--black); padding: 10px 15px; border-radius: 999px; font-size: 12px; font-weight: 900; }
+    .hero {
+      background: var(--yellow); padding: 37px 25px 30px; text-align: center;
+      position: relative;
+    }
+    .hero:after {
+      content: ""; display: block; height: 27px; background: white;
+      position: absolute; bottom: -1px; left: -2%; width: 104%;
+      clip-path: ellipse(54% 48% at 50% 100%);
+    }
+    .logo-wrap {
+      width: 136px; height: 136px; margin: 0 auto 19px; border-radius: 50%;
+      padding: 5px; background: var(--black); border: 4px solid rgba(255,255,255,.8);
+      box-shadow: 0 8px 20px rgba(0,0,0,.18);
+    }
+    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .eyebrow { font-size: 11px; text-transform: uppercase; letter-spacing: 2.5px; font-weight: 900; margin: 0 0 8px; }
+    h1 { margin: 0; font-size: clamp(31px, 9vw, 42px); line-height: 1.02; font-weight: 950; letter-spacing: -1.7px; }
+    .handle { margin: 9px 0 0; font-size: 15px; font-weight: 700; opacity: .72; }
+    .tagline { margin: 20px auto 0; font-size: 18px; font-weight: 650; max-width: 270px; line-height: 1.35; }
+    .hero-actions { display: flex; justify-content: center; margin-top: 22px; }
+    .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      border-radius: 999px; padding: 15px 22px; font-size: 14px; font-weight: 900;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-dark { background: var(--black); color: white; box-shadow: 0 7px 0 rgba(0,0,0,.15); }
+    .btn-yellow { background: var(--yellow); color: var(--black); }
+    .gallery { display: grid; grid-template-columns: 1fr 1.16fr 1fr; gap: 10px; padding: 18px 20px 30px; }
+    .gallery img { width: 100%; height: 155px; object-fit: cover; border-radius: 19px; }
+    .gallery img:nth-child(2) { height: 174px; margin-top: -10px; }
+    section { padding: 22px 22px 28px; }
+    .section-kicker { color: #a17e00; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; font-weight: 900; margin: 0 0 7px; }
+    h2 { font-size: 26px; letter-spacing: -.8px; margin: 0 0 9px; line-height: 1.1; }
+    .section-desc { color: var(--muted); font-size: 14px; line-height: 1.55; margin: 0; }
+    .delivery-card {
+      margin: 0 20px 17px; padding: 20px; border-radius: var(--radius);
+      background: #f3f1ed; display: flex; align-items: center; gap: 15px;
+      box-shadow: var(--shadow);
+    }
+    .delivery-icon { width: 55px; height: 55px; border-radius: 17px; background: var(--yellow); display: grid; place-items: center; font-size: 29px; flex: 0 0 auto; }
+    .delivery-card h3 { margin: 0 0 4px; font-size: 18px; }
+    .delivery-card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .delivery-card .arrow { margin-left: auto; font-size: 22px; font-weight: 900; }
+    .menu-section { background: #fff; padding-top: 28px; }
+    .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 19px; }
+    .menu-card { border-radius: 19px; overflow: hidden; background: #f6f5f1; }
+    .menu-card img { width: 100%; height: 132px; display: block; object-fit: cover; }
+    .menu-card .menu-copy { padding: 12px; }
+    .menu-card h3 { font-size: 15px; margin: 0 0 4px; }
+    .menu-card p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.4; }
+    .menu-note { font-size: 11px; color: var(--muted); margin: 13px 0 0; }
+    .about {
+      margin: 4px 20px 20px; padding: 23px; border-radius: var(--radius);
+      background: var(--black); color: white; position: relative; overflow: hidden;
+    }
+    .about:after { content: "IAMBO"; position: absolute; right: -8px; bottom: -17px; font-size: 61px; font-weight: 1000; color: rgba(255,212,0,.09); }
+    .about h2 { color: var(--yellow); font-size: 23px; }
+    .about p { color: #e5e5e5; font-size: 14px; line-height: 1.6; margin: 0; max-width: 290px; position: relative; z-index: 1; }
+    .info-list { display: grid; gap: 11px; margin-top: 18px; }
+    .info-item { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 650; }
+    .info-item span:first-child { width: 37px; height: 37px; background: var(--cream); border-radius: 12px; display: grid; place-items: center; font-size: 18px; }
+    .contact { background: var(--cream); padding-top: 28px; padding-bottom: 30px; }
+    .contact-box { background: white; border-radius: 20px; padding: 19px; margin-top: 17px; }
+    .contact-box p { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 6px 0 15px; }
+    .contact-box .btn { width: 100%; }
+    .social { display: block; text-align: center; margin-top: 15px; font-size: 13px; font-weight: 800; }
+    footer { background: var(--black); color: #aaa; text-align: center; padding: 21px 18px 95px; font-size: 11px; line-height: 1.6; }
+    footer strong { color: white; }
+    .floating {
+      position: fixed; bottom: 17px; left: 50%; transform: translateX(-50%);
+      width: min(calc(100% - 30px), 440px); z-index: 20;
+      background: var(--yellow); color: var(--black); border-radius: 999px;
+      padding: 15px 20px; display: flex; justify-content: center; align-items: center; gap: 10px;
+      box-shadow: 0 8px 30px rgba(0,0,0,.24); font-size: 14px; font-weight: 950;
+    }
+    @media (min-width: 700px) {
+      body { padding: 25px 0; background: #e9e9e6; }
+      .page { border-radius: 28px; box-shadow: 0 20px 70px rgba(0,0,0,.14); }
+      .topbar { border-radius: 28px 28px 0 0; }
+      .floating { bottom: 25px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header class="topbar">
+      <a class="brand-mini" href="#inicio">
+        <img src="assets/logo.jpg" alt="Logo Iambo Lanches">
+        <span>IAMBO LANCHES</span>
+      </a>
+      <a class="nav-cta" href="#contato">FAZER PEDIDO ↗</a>
+    </header>
+
+    <section class="hero" id="inicio">
+      <div class="logo-wrap"><img src="assets/logo.jpg" alt="Identidade visual Iambo Lanches"></div>
+      <p class="eyebrow">Lanches • Porções • Bebidas</p>
+      <h1>IAMBO<br>LANCHES</h1>
+      <p class="handle">@iambo.lanches</p>
+      <p class="tagline">Seu momento merece um lanche especial!</p>
+      <div class="hero-actions">
+        <a class="btn btn-dark" href="https://api.whatsapp.com/send?phone=5586999023674" target="_blank" rel="noopener">📲 Pedir pelo WhatsApp</a>
+      </div>
+    </section>
+
+    <div class="gallery" aria-label="Fotos da Iambo Lanches">
+      <img src="assets/promo.jpg" alt="Divulgação de lanche da Iambo">
+      <img src="assets/combos.jpg" alt="Lanches e porções da Iambo">
+      <img src="assets/bebidas.jpg" alt="Bebidas disponíveis">
+    </div>
+
+    <a class="delivery-card" href="https://api.whatsapp.com/send?phone=5586999023674" target="_blank" rel="noopener">
+      <div class="delivery-icon">🛵</div>
+      <div><h3>Nosso Delivery</h3><p>Peça sem sair de casa</p></div>
+      <span class="arrow">›</span>
+    </a>
+
+    <section class="menu-section" id="cardapio">
+      <p class="section-kicker">Tem coisa boa por aqui</p>
+      <h2>Conheça nossos destaques</h2>
+      <p class="section-desc">Escolha seu favorito e chame a gente para consultar o cardápio e fazer seu pedido.</p>
+      <div class="menu-grid">
+        <article class="menu-card">
+          <img src="assets/combos.jpg" alt="Lanches e combos">
+          <div class="menu-copy"><h3>Lanches especiais</h3><p>Opções para matar sua fome.</p></div>
+        </article>
+        <article class="menu-card">
+          <img src="assets/promo.jpg" alt="Lanche da Iambo">
+          <div class="menu-copy"><h3>Pastelão de frango</h3><p>Uma das opções divulgadas pela Iambo.</p></div>
+        </article>
+        <article class="menu-card">
+          <img src="assets/combos.jpg" alt="Porções da Iambo">
+          <div class="menu-copy"><h3>Porções</h3><p>Para compartilhar ou aproveitar sozinho.</p></div>
+        </article>
+        <article class="menu-card">
+          <img src="assets/bebidas.jpg" alt="Bebidas">
+          <div class="menu-copy"><h3>Bebidas</h3><p>Consulte as opções disponíveis.</p></div>
+        </article>
+      </div>
+      <p class="menu-note">* Consulte disponibilidade, valores e opções diretamente pelo WhatsApp.</p>
+    </section>
+
+    <div class="about">
+      <p class="section-kicker">Feito para você</p>
+      <h2>Fome de coisa boa?</h2>
+      <p>Na Iambo Lanches, seu pedido é feito de um jeito simples: escolha o que deseja e fale diretamente com a nossa equipe pelo WhatsApp.</p>
+    </div>
+
+    <section>
+      <p class="section-kicker">Encontre a gente</p>
+      <h2>Estamos em Piracuruca!</h2>
+      <p class="section-desc">Faça seu pedido e consulte as informações de entrega pelo WhatsApp.</p>
+      <div class="info-list">
+        <div class="info-item"><span>📍</span><span>Piracuruca – Piauí</span></div>
+        <div class="info-item"><span>📱</span><span>(86) 99902-3674</span></div>
+        <div class="info-item"><span>💳</span><span>Aceitamos pagamentos — consulte as opções</span></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contato">
+      <p class="section-kicker">Faça seu pedido</p>
+      <h2>É só chamar!</h2>
+      <div class="contact-box">
+        <h3>Peça agora pelo WhatsApp</h3>
+        <p>Envie sua mensagem para consultar o cardápio, valores, disponibilidade e entrega.</p>
+        <a class="btn btn-dark" href="https://api.whatsapp.com/send?phone=5586999023674" target="_blank" rel="noopener">💬 Conversar no WhatsApp</a>
+      </div>
+      <a class="social" href="https://www.instagram.com/iambo.lanches/" target="_blank" rel="noopener">📸 Siga @iambo.lanches no Instagram</a>
+    </section>
+
+    <footer>
+      <strong>IAMBO LANCHES</strong><br>
+      Piracuruca – PI<br>
+      © 2026 Iambo Lanches. Todos os direitos reservados.
+    </footer>
+  </main>
+
+  <a class="floating" href="https://api.whatsapp.com/send?phone=5586999023674" target="_blank" rel="noopener">📲 FAZER PEDIDO PELO WHATSAPP</a>
+</body>
+</html>
